@@ -3,7 +3,7 @@ module GnssNavipedia
 
 import GnssCore
 using GnssCore.Types
-import GnssCore.Interface: get_constellations, get_bands, get_signals
+import GnssCore.Interface
 using GnssCore.Constants.Frequencies
 
 include("definitions/definitions.jl")
@@ -12,7 +12,7 @@ using .Definitions
 include("properties/properties.jl")
 using .Properties
 
-const D_SIGNALS::Dict{Signals.Type, SignalProperties} = Dict{Signals.Type, SignalProperties}()
+const D_SIGNALS::Dict{Signal, SignalProperties} = Dict{Signal, SignalProperties}()
 include("navipedia/navipedia.jl")
 include("interface/interface.jl")
 
@@ -23,8 +23,8 @@ include("precompile.jl")
 # - Dict with SignalProperties per Signal
 # - Implement getter/setter interfaces
 # - Two methods per getter/setter:
-#   1. get_xxxxxx(::Navipedia, s::Signals.Type)
-#   2. get_xxxxxx(s::Signals.Type)
+#   1. get_xxxxxx(::Navipedia, s::Signal)
+#   2. get_xxxxxx(s::Signal)
 #   The second method calls the first, retrieving the active Navipedia from a ScopeValue
 #   This way, the user can modify a local navipedia and provide it.
 #   So, this mega_dictionary with signal properties must live within the Navipedia object

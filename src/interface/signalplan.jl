@@ -1,11 +1,11 @@
-function get_constellations(::Navipedia)
-    return Constellations
+function Interface.get_constellations(::Navipedia)
+    return ADT_Constellation
 end
 
-function get_bands(::Navipedia)
-    return SignalBands
+function Interface.get_bands(::Navipedia)
+    return ADT_Band
 end
 
-function get_signals(::Navipedia)
-    return SignalComponents
+function Interface.get_signals(::Navipedia)
+    return ADT_Signal
 end

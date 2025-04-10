@@ -5,8 +5,11 @@ include("../helpers/adts.jl")
 using ..Definitions
 
 export CarrierProperties
+export ADT_DataSource
 export SpreadingCodeProperties, ChipSource, DataSource
+export ADT_SignalLevelEncoding, ADT_DigitalModulation
 export SignalLevelEncoding, DigitalModulation, Modulator
+export ADT_BasebandProperties
 export BasebandProperties, BasebandSignal
 export SignalProperties
 export CodeStorage
@@ -18,7 +21,7 @@ include("baseband.jl")
 
 struct SignalProperties
     carrier::CarrierProperties
-    baseband::BasebandProperties.Type
+    baseband::BasebandProperties
 end
 
 

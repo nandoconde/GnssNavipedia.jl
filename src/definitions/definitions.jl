@@ -5,12 +5,13 @@ include("../helpers/adts.jl")
 using GnssCore.Types
 
 export Navipedia
-export Constellations, Bands, Signals, NavData
+export Constellation, Band, Signal, NavData
+export ADT_Constellation, ADT_Band, ADT_Signal, ADT_NavData
 
 include("navipedia.jl")
-include("constellations.jl")
-include("bands.jl")
-include("signals.jl")
+include("constellation.jl")
+include("band.jl")
+include("signal.jl")
 include("navdata.jl")
 
 end
