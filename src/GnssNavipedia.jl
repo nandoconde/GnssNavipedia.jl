@@ -7,7 +7,7 @@ import GnssCore.Interface
 using GnssCore.Constants.Frequencies
 
 include("definitions/definitions.jl")
-import Definitions
+import .Definitions
 using .Definitions
 
 include("properties/properties.jl")
